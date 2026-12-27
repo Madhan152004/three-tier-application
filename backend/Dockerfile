@@ -1,6 +1,5 @@
-
 # Stage 1: Build Spring Boot application
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
@@ -10,23 +9,21 @@ COPY pom.xml .
 # Download dependencies
 RUN mvn dependency:go-offline
 
-# Copy Java source code
+# Copy application source code
 COPY src ./src
 
-# Build application
+# Build executable JAR
 RUN mvn clean package -DskipTests
 
 
 # Stage 2: Run Spring Boot application
-FROM eclipse-temurin:17-jre-alpine AS production
+FROM eclipse-temurin:21-jre-alpine AS production
 
 WORKDIR /app
 
 # Copy JAR from build stage
 COPY --from=build /app/target/*.jar app.jar
 
-# Expose backend port
 EXPOSE 8080
 
-# Start Spring Boot application
 ENTRYPOINT ["java", "-jar", "app.jar"]

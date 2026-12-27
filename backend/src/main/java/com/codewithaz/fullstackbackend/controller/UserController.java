@@ -1,3 +1,4 @@
+
 package com.codewithaz.fullstackbackend.controller;
 
 import com.codewithaz.fullstackbackend.exception.UserNotFoundException;
@@ -9,8 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin("http://localhost:5173/")
 public class UserController {
+
     @Autowired
     private UserRepository userRepository;
 
@@ -39,7 +40,6 @@ public class UserController {
                     user.setEmail(newUser.getEmail());
                     return userRepository.save(user);
                 }).orElseThrow(() -> new UserNotFoundException(id));
-
     }
 
     @DeleteMapping("/user/{id}")
@@ -50,5 +50,4 @@ public class UserController {
         userRepository.deleteById(id);
         return "User with id " + id + " has been deleted successfully.";
     }
-
 }
