@@ -17,7 +17,7 @@ function ViewUser() {
     getAllUserInfo();
   }, []);
   const getAllUserInfo = async () => {
-    const response = await axios.get(`http://localhost:8080/user/${id}`);
+    const response = await axios.get(`/user/${id}`);
     setUserInfo(response.data);
   };
   if (!userInfo) {
@@ -69,3 +69,4 @@ function ViewUser() {
 }
 
 export default ViewUser;
+

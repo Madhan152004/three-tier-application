@@ -28,7 +28,7 @@ function AddUser() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    await axios.post("http://localhost:8080/user", user);
+    await axios.post("/user", user);
     navigate("/");
   };
 
@@ -95,3 +95,4 @@ function AddUser() {
 }
 
 export default AddUser;
+

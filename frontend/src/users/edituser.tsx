@@ -33,12 +33,12 @@ function EditUser() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    await axios.put(`http://localhost:8080/user/${id}`, user);
+    await axios.put(`/user/${id}`, user);
     navigate("/");
   };
 
   const loadUser = async () => {
-    const resualt = await axios.get(`http://localhost:8080/user/${id}`);
+    const resualt = await axios.get(`/user/${id}`);
     setUser(resualt.data);
   };
 
@@ -105,3 +105,4 @@ function EditUser() {
 }
 
 export default EditUser;
+

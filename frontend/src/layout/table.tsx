@@ -16,12 +16,12 @@ function UserTable() {
   }, []);
 
   const getAllUserInfo = async () => {
-    const response = await axios.get("http://localhost:8080/users");
+    const response = await axios.get("/users");
     setUserInfo(response.data);
   };
 
   const deleteUser = async (id: Number) => {
-    await axios.delete(`http://localhost:8080/user/${id}`);
+    await axios.delete(`/user/${id}`);
     getAllUserInfo();
   };
 
@@ -97,3 +97,4 @@ function UserTable() {
 }
 
 export default UserTable;
+
